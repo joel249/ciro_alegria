@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CETPRO Ciro Alegría - Educación Técnica de Calidad</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>271991
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="imagenes/logo.png" alt="Logo de CETPRO" class="logo-img">
+                CETPRO Ciro Alegría
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#especialidades">Especialidades</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+  <button class="btn btn-primary btn-hero" onclick="openModal('loginModal')">
+    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+  </button>
+
+  <button class="btn btn-secondary btn-hero" onclick="openModal('registerModal')">
+    <i class="fas fa-user-plus"></i> Registrarse
+  </button>
+</div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content animate-fade-in">
+                <h1>Educación Técnica de Calidad</h1>
+                <p>En CETPRO CIRO ALEGRÍA, Tu futuro empieza aquí. Aprende, 
+                crece y transforma tu vida con nuestras carreras técnicas de alta calidad.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-hero" onclick="openModal('registerModal')">
+                        <i class="fas fa-rocket"></i> Inscríbete Ahora
+                    </button>
+                    <button class="btn btn-secondary btn-hero" onclick="scrollToSection('especialidades')">
+                        <i class="fas fa-eye"></i> Ver Especialidades
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="nosotros">
+            <h2 class="section-title">¿Por qué elegir CIRO ALEGRÍA?</h2>
+            <h3>En CETPRO CIRO ALEGRÍA, nos enorgullece ofrecer una educación técnica de primer nivel con un enfoque práctico. 
+                Nuestros programas están diseñados para preparar a nuestros estudiantes para el éxito en sus respectivas industrias, 
+                con un equipo de profesores altamente calificados y una amplia gama de recursos y oportunidades de desarrollo profesional.</h3>
+            <div class="features-grid">
+                <div class="feature-card animate-fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Profesores Calificados</h3>
+                    <p>Contamos con un equipo de profesores altamente calificados con experiencia en la industria y dedicación a la excelencia educativa.</p>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Enfoque Práctico</h3>
+                    <p>Nuestros programas están diseñados con un enfoque práctico para prepararte directamente para el mundo laboral.</p>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certificación Reconocida</h3>
+                    <p>Obtén certificaciones reconocidas por la industria que te abrirán las puertas al éxito profesional.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="specialties" id="especialidades">
+            <div class="specialties-container">
+                <h2 class="section-title">Especialidades</h2>
+                <div class="specialties-grid">
+                    <div class="specialty-card animate-fade-in">
+                        <div class="specialty-image">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="specialty-content">
+                            <h3>Fabricacion de prendas de Vestir</h3>
+                            <p>Aprende las técnicas más modernas de confección y diseño textil con equipos de última generación.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card animate-fade-in">
+                        <div class="specialty-image">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="specialty-content">
+                            <h3>Panadería y Pastelería</h3>
+                            <p>Domina el arte de la panadería y pastelería con técnicas tradicionales e innovadoras.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card animate-fade-in">
+                        <div class="specialty-image">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="specialty-content">
+                            <h3>Computación e Informática</h3>
+                            <p>Desarrolla habilidades en programación, diseño y manejo de sistemas informáticos modernos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard de Usuario -->
+        <div class="user-dashboard" id="userDashboard">
+            <div class="welcome-message">
+                <h2>Bienvenido, <span id="userName"></span>!</h2>
+                <p>Panel de control del estudiante</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-book"></i> Mis Cursos</h3>
+                    <p>Accede a tus cursos matriculados y revisa tu progreso académico.</p>
+                    <button class="btn btn-primary">Ver Cursos</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar"></i> Horarios</h3>
+                    <p>Consulta tus horarios de clase y fechas importantes.</p>
+                    <button class="btn btn-primary">Ver Horarios</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> Calificaciones</h3>
+                    <p>Revisa tus calificaciones y rendimiento académico.</p>
+                    <button class="btn btn-primary">Ver Notas</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-user-edit"></i> Perfil</h3>
+                    <p>Actualiza tu información personal y configuración.</p>
+                    <button class="btn btn-primary">Editar Perfil</button>
+                </div>
+            </div>
+            <div class="dashboard-actions">
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard de Administrador -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2><i class="fas fa-cog"></i> Panel de Administración</h2>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div>Usuarios Registrados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div>Estudiantes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTeachers">0</div>
+                    <div>Profesores</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div>Especialidades</div>
+                </div>
+            </div>
+
+            <h3>Usuarios Registrados</h3>
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Tipo</th>
+                            <th>Especialidad</th>
+                            <th>Fecha de Registro</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Dashboard de Profesor -->
+<div class="teacher-panel" id="teacherPanel" style="display: none;">
+    <div class="welcome-message">
+        <h2>Bienvenido, <span id="teacherName"></span>!</h2>
+        <p>Panel de control del profesor</p>
+    </div>
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <h3><i class="fas fa-book-open"></i> Mis Clases</h3>
+            <p>Consulta y gestiona tus clases asignadas.</p>
+            <button class="btn btn-primary" onclick="showTeacherStudents()">Ver Clases</button>
+        </div>
+        <div class="dashboard-card">
+            <h3><i class="fas fa-clipboard-list"></i> Evaluaciones</h3>
+            <p>Administra evaluaciones y calificaciones de estudiantes.</p>
+            <button class="btn btn-primary" onclick="alert('Funcionalidad de Evaluaciones no implementada.')">Ver Evaluaciones</button>
+        </div>
+        <div class="dashboard-card">
+            <h3><i class="fas fa-comments"></i> Comunicación</h3>
+            <p>Comunícate con los estudiantes y administra avisos.</p>
+            <button class="btn btn-primary" onclick="alert('Funcionalidad de Comunicación no implementada.')">Ver Mensajes</button>
+        </div>
+    </div>
+    <div class="dashboard-actions">
+        <button class="btn btn-secondary" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </button>
+    </div>
+
+    <div class="students-list-container" style="display:none;">
+        <h3 class="section-title">Mis Estudiantes</h3>
+        <div class="table-container">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Especialidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>CETPRO Ciro Alegría</h3>
+                    <p>Formando profesionales técnicos de calidad para el futuro del país.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Pucallpa, Ucayali, Perú</p>
+                    <p><i class="fas fa-phone"></i> +51 XXX XXX XXX</p>
+                    <p><i class="fas fa-envelope"></i> info@ciro.edu.pe</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lunes - Viernes: 8:00 AM - 6:00 PM</p>
+                    <p>Sábados: 8:00 AM - 12:00 PM</p>
+                    <p>Domingos: Cerrado</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CETPRO Ciro Alegría. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h2>
+            <div class="success-message" id="loginSuccess"></div>
+            <div class="error-message" id="loginError"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Registrarse</h2>
+            <div class="success-message" id="registerSuccess"></div>
+            <div class="error-message" id="registerError"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nombre Completo:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUserType">Tipo de Usuario:</label>
+                    <select id="registerUserType" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="student">Estudiante</option>
+                        <option value="teacher">Profesor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="registerSpecialty">Especialidad de Interés:</label>
+                    <select id="registerSpecialty" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="confeccion">Confección Textil</option>
+                        <option value="panaderia">Panadería y Pastelería</option>
+                        <option value="computacion">Computación e Informática</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de editar -->
+    <div id="editUserModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('editUserModal')">&times;</span>
+        <h2><i class="fas fa-edit"></i> Editar Usuario</h2>
+        <div class="success-message" id="editUserSuccess"></div>
+        <div class="error-message" id="editUserError"></div>
+        <form id="editUserForm">
+            <input type="hidden" id="editUserId">
+            <div class="form-group">
+                <label for="editName">Nombre Completo:</label>
+                <input type="text" id="editName" required>
+            </div>
+            <div class="form-group">
+                <label for="editEmail">Email:</label>
+                <input type="email" id="editEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="editUserType">Tipo de Usuario:</label>
+                <select id="editUserType" required>
+                    <option value="student">Estudiante</option>
+                    <option value="teacher">Profesor</option>
+                    <option value="admin">Administrador</option>
+                </select>
+            </div>
+            <div class="form-group" id="editSpecialtyGroup">
+                <label for="editSpecialty">Especialidad:</label>
+                <select id="editSpecialty" required>
+                    </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+                <i class="fas fa-save"></i> Guardar Cambios
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de evalucaiones -->
+ <div id="addEvaluationModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('addEvaluationModal')">&times;</span>
+        <h2><i class="fas fa-plus-circle"></i> Agregar Evaluación</h2>
+        <div class="success-message" id="addEvaluationSuccess"></div>
+        <div class="error-message" id="addEvaluationError"></div>
+        <form id="addEvaluationForm">
+            <div class="form-group">
+                <label for="studentSelect">Estudiante:</label>
+                <select id="studentSelect" required></select>
+            </div>
+            <div class="form-group">
+                <label for="calificacionInput">Calificación (0-20):</label>
+                <input type="number" id="calificacionInput" min="0" max="20" step="0.5" required>
+            </div>
+            <div class="form-group">
+                <label for="comentariosTextarea">Comentarios:</label>
+                <textarea id="comentariosTextarea" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-save"></i> Guardar Evaluación</button>
+        </form>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
